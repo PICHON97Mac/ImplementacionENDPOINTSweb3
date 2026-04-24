@@ -7,7 +7,7 @@
 </head>
 <body class = "bg-light">
     <div class="container mt-5">
-        <h1 class="text-center mb-4">Lista de Productos</h1>
+        <h1 class="text-center mb-4">PRODUCTO MAS CARO</h1>
         <div class="card shadow p-4">
         <table class="table table-bordered table-hover ">
         <thead class="table-dark">
@@ -24,7 +24,7 @@
     </div>
     </div>
     <script>
-        fetch('http://127.0.0.1:5000/productos')
+        fetch('http://127.0.0.1:5000/producto/mascaro')
             .then(response => response.json())
             .then(data => {
                 const tabla = document.getElementById('tabla-productos');
@@ -44,5 +44,48 @@
             })
             .catch(error => console.error('Error:', error));
     </script>
+
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">PRODUCTO POCO STOCK</h1>
+        <div class="card shadow p-4">
+        <table class="table table-bordered table-hover ">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Categoría</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-productos1"></tbody>
+    </table>
+    </div>
+    </div>
+    <script>
+        fetch('http://127.0.0.1:5000/producto/pocostock')
+            .then(response => response.json())
+            .then(data => {
+                const tabla = document.getElementById('tabla-productos1');
+                tabla.innerHTML = '';
+
+                data.forEach(producto1 => {
+                    tabla.innerHTML += `
+                        <tr>
+                            <td>${producto1.id}</td>
+                            <td>${producto1.nombre}</td>
+                            <td>${producto1.precio}</td>
+                            <td>${producto1.stock}</td>
+                            <td>${producto1.categoria_id}</td>
+                        </tr>
+                    `;
+                });
+            })
+            .catch(error => console.error('Error:', error));
+    </script>
+
+
+
+
 </body>
 </html>
